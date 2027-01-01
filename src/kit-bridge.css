@@ -1,0 +1,124 @@
+/* @ottili/foundation-ui/kit-bridge.css — the Foundation components in the Ottili kit's look.
+ *
+ * The kit (`@ottili/foundation-ui/kit`, `kit.css`) is the look of the Console and the AI
+ * Platform. A product built on the older Foundation components (`@ottili/foundation-ui`,
+ * `styles.css`) gets the same look by importing this file after the two stylesheets:
+ *
+ *   import '@ottili/foundation-ui/styles.css';
+ *   import '@ottili/foundation-ui/kit-tokens.css';
+ *   import '@ottili/foundation-ui/kit-bridge.css';
+ *
+ * Only the kit's tokens are needed, not `kit.css`: its element resets are unlayered and would
+ * outrank the Foundation's layered component rules.
+ *
+ * Nothing here is a new colour: every Foundation role points at the kit role that means the
+ * same thing, so light, dark (`data-theme="dark"`, `data-ottili-mode="dark"` or the system) and
+ * the company accent (`--ottili-color-accent`) follow the kit. Danger stays danger, focus stays
+ * visible, and contrast is the kit's, which passes WCAG AA for text on every surface it pairs.
+ *
+ * The file is unlayered on purpose: it outranks the Foundation's layered token floor without a
+ * specificity contest. A theme a tenant renders with `themeStyleElement()` is scoped to the
+ * `[data-ottili-theme]…` attributes (0,4,0) and still wins — a company's published customisation
+ * is the one thing that should beat the default look.
+ */
+:root {
+  /* Surfaces */
+  --ottili-color-surface-canvas: var(--ottili-kit-bg-subtle);
+  --ottili-color-surface-raised: var(--ottili-kit-bg);
+  --ottili-color-surface-sunken: var(--ottili-kit-bg-muted);
+  --ottili-color-surface-overlay: var(--ottili-kit-bg);
+  --ottili-color-surface-inverse: var(--ottili-kit-bg-inverse);
+  --ottili-color-surface-selected: var(--ottili-kit-accent-soft);
+  --ottili-color-surface-hover: var(--ottili-kit-bg-muted);
+  --ottili-color-surface-zone: var(--ottili-kit-bg-subtle);
+  --ottili-color-surface-sidebar: var(--ottili-kit-bg-subtle);
+  --ottili-color-surface-band: var(--ottili-kit-bg-subtle);
+  --ottili-color-surface-ink: var(--ottili-kit-bg-inverse);
+  --ottili-color-surface-ink-active: var(--ottili-kit-bg-emphasis);
+  --ottili-color-surface-active: var(--ottili-kit-accent-soft-strong);
+
+  /* Text */
+  --ottili-color-text-primary: var(--ottili-kit-text);
+  --ottili-color-text-secondary: var(--ottili-kit-text-secondary);
+  --ottili-color-text-muted: var(--ottili-kit-text-muted);
+  --ottili-color-text-inverse: var(--ottili-kit-text-inverse);
+  --ottili-color-text-brand: var(--ottili-kit-accent-text);
+  --ottili-color-text-success: var(--ottili-kit-success);
+  --ottili-color-text-warning: var(--ottili-kit-warning);
+  --ottili-color-text-danger: var(--ottili-kit-danger);
+  --ottili-color-text-informative: var(--ottili-kit-info);
+  --ottili-color-text-on-fill: var(--ottili-kit-on-accent);
+  --ottili-color-text-on-ink: var(--ottili-kit-text-inverse);
+  --ottili-color-text-on-ink-muted: var(--ottili-kit-text-faint);
+  --ottili-color-text-active: var(--ottili-kit-accent-text);
+
+  /* Borders and focus */
+  --ottili-color-border-subtle: var(--ottili-kit-border);
+  --ottili-color-border-default: var(--ottili-kit-border-strong);
+  --ottili-color-border-control: var(--ottili-kit-border-strong);
+  --ottili-color-border-strong: var(--ottili-kit-text-faint);
+  --ottili-color-border-brand: var(--ottili-kit-accent);
+  --ottili-color-border-danger: var(--ottili-kit-danger);
+  --ottili-color-focus-ring: var(--ottili-kit-accent);
+  --ottili-color-focus-ring-inverse: var(--ottili-kit-on-solid);
+  --ottili-color-overlay-scrim: var(--ottili-kit-overlay);
+
+  /* Fills */
+  --ottili-color-fill-brand: var(--ottili-kit-accent);
+  --ottili-color-fill-brand-hover: var(--ottili-kit-accent-hover);
+  --ottili-color-fill-neutral: var(--ottili-kit-bg-muted);
+  --ottili-color-fill-success: var(--ottili-kit-success-solid);
+  --ottili-color-fill-warning: var(--ottili-kit-warning-solid);
+  --ottili-color-fill-danger: var(--ottili-kit-danger-solid);
+  --ottili-color-fill-informative: var(--ottili-kit-info-solid);
+  --ottili-color-fill-success-subtle: var(--ottili-kit-success-soft);
+  --ottili-color-fill-warning-subtle: var(--ottili-kit-warning-soft);
+  --ottili-color-fill-danger-subtle: var(--ottili-kit-danger-soft);
+  --ottili-color-fill-informative-subtle: var(--ottili-kit-info-soft);
+
+  /* Status pills */
+  --ottili-color-status-neutral-fill: var(--ottili-kit-bg-muted);
+  --ottili-color-status-neutral-text: var(--ottili-kit-text-secondary);
+  --ottili-color-status-neutral-dot: var(--ottili-kit-text-faint);
+  --ottili-color-status-info-fill: var(--ottili-kit-info-soft);
+  --ottili-color-status-info-text: var(--ottili-kit-info);
+  --ottili-color-status-info-dot: var(--ottili-kit-info);
+  --ottili-color-status-success-fill: var(--ottili-kit-success-soft);
+  --ottili-color-status-success-text: var(--ottili-kit-success);
+  --ottili-color-status-success-dot: var(--ottili-kit-success);
+  --ottili-color-status-warning-fill: var(--ottili-kit-warning-soft);
+  --ottili-color-status-warning-text: var(--ottili-kit-warning);
+  --ottili-color-status-warning-dot: var(--ottili-kit-warning);
+  --ottili-color-status-danger-fill: var(--ottili-kit-danger-soft);
+  --ottili-color-status-danger-text: var(--ottili-kit-danger);
+  --ottili-color-status-danger-dot: var(--ottili-kit-danger);
+
+  /* Tints (insight cards, callouts) */
+  --ottili-color-tint-info: var(--ottili-kit-info-soft);
+  --ottili-color-tint-info-strong: var(--ottili-kit-info-soft);
+  --ottili-color-tint-info-ink: var(--ottili-kit-info);
+  --ottili-color-tint-insight: var(--ottili-kit-accent-soft);
+  --ottili-color-tint-insight-strong: var(--ottili-kit-accent-soft-strong);
+  --ottili-color-tint-insight-ink: var(--ottili-kit-accent-text);
+  --ottili-color-tint-success: var(--ottili-kit-success-soft);
+  --ottili-color-tint-success-strong: var(--ottili-kit-success-soft);
+  --ottili-color-tint-success-ink: var(--ottili-kit-success);
+  --ottili-color-tint-attention: var(--ottili-kit-warning-soft);
+  --ottili-color-tint-attention-strong: var(--ottili-kit-warning-soft);
+  --ottili-color-tint-attention-ink: var(--ottili-kit-warning);
+
+  /* Shape, type and depth */
+  --ottili-radius-sm: var(--ottili-kit-radius-sm);
+  --ottili-radius-md: var(--ottili-kit-radius);
+  --ottili-radius-lg: var(--ottili-kit-radius-lg);
+  --ottili-radius-xl: var(--ottili-kit-radius-xl);
+  --ottili-radius-control: var(--ottili-kit-radius);
+  --ottili-radius-card: var(--ottili-kit-radius-lg);
+  --ottili-font-sans: var(--ottili-kit-font);
+  --ottili-font-mono: var(--ottili-kit-mono);
+  --ottili-elevation-ambient: var(--ottili-kit-shadow-sm);
+  --ottili-elevation-raised: var(--ottili-kit-shadow-sm);
+  --ottili-elevation-floating: var(--ottili-kit-shadow-md);
+  --ottili-elevation-overlay: var(--ottili-kit-shadow-lg);
+  --ottili-ease-standard: var(--ottili-kit-ease);
+}

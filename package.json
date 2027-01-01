@@ -1,0 +1,224 @@
+{
+  "name": "@ottili/foundation-ui",
+  "version": "3.0.0-alpha.1",
+  "description": "Ottili Foundation accessible DOM renderer — primitives, enterprise components, overlays, data grid and charts (workstream E)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./accessibility": {
+      "types": "./dist/accessibility.d.ts",
+      "import": "./dist/accessibility.js"
+    },
+    "./action-preflight": {
+      "types": "./dist/action-preflight.d.ts",
+      "import": "./dist/action-preflight.js"
+    },
+    "./actions": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./behaviour": {
+      "types": "./dist/behaviour.d.ts",
+      "import": "./dist/behaviour.js"
+    },
+    "./breakpoints": {
+      "types": "./dist/breakpoints.d.ts",
+      "import": "./dist/breakpoints.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js"
+    },
+    "./command-surface": {
+      "types": "./dist/command-surface.d.ts",
+      "import": "./dist/command-surface.js"
+    },
+    "./command-surface-a11y": {
+      "types": "./dist/command-surface-a11y.d.ts",
+      "import": "./dist/command-surface-a11y.js"
+    },
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "import": "./dist/data.js"
+    },
+    "./execution": {
+      "types": "./dist/execution.d.ts",
+      "import": "./dist/execution.js"
+    },
+    "./feedback": {
+      "types": "./dist/feedback.d.ts",
+      "import": "./dist/feedback.js"
+    },
+    "./fleet": {
+      "types": "./dist/fleet.d.ts",
+      "import": "./dist/fleet.js"
+    },
+    "./forms": {
+      "types": "./dist/forms.d.ts",
+      "import": "./dist/forms.js"
+    },
+    "./grid-columns": {
+      "types": "./dist/grid-columns.d.ts",
+      "import": "./dist/grid-columns.js"
+    },
+    "./help": {
+      "types": "./dist/help.d.ts",
+      "import": "./dist/help.js"
+    },
+    "./navigation": {
+      "types": "./dist/navigation.d.ts",
+      "import": "./dist/navigation.js"
+    },
+    "./office-workbook": {
+      "types": "./dist/office-workbook.d.ts",
+      "import": "./dist/office-workbook.js"
+    },
+    "./overlays": {
+      "types": "./dist/overlays.d.ts",
+      "import": "./dist/overlays.js"
+    },
+    "./platform": {
+      "types": "./dist/platform.d.ts",
+      "import": "./dist/platform.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives.d.ts",
+      "import": "./dist/primitives.js"
+    },
+    "./records": {
+      "types": "./dist/records.d.ts",
+      "import": "./dist/records.js"
+    },
+    "./states": {
+      "types": "./dist/states.d.ts",
+      "import": "./dist/states.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./surfaces": {
+      "types": "./dist/surfaces.d.ts",
+      "import": "./dist/surfaces.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js"
+    },
+    "./theme-runtime": {
+      "types": "./dist/theme-runtime.d.ts",
+      "import": "./dist/theme-runtime.js"
+    },
+    "./upload": {
+      "types": "./dist/upload.d.ts",
+      "import": "./dist/upload.js"
+    },
+    "./fonts.css": "./dist/fonts.css",
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns.d.ts",
+      "import": "./dist/patterns.js"
+    },
+    "./kit": {
+      "types": "./dist/kit/index.d.ts",
+      "import": "./dist/kit/index.js"
+    },
+    "./kit/api": {
+      "types": "./dist/kit/api.d.ts",
+      "import": "./dist/kit/api.js"
+    },
+    "./kit/config": {
+      "types": "./dist/kit/config.d.ts",
+      "import": "./dist/kit/config.js"
+    },
+    "./kit/format": {
+      "types": "./dist/kit/format.d.ts",
+      "import": "./dist/kit/format.js"
+    },
+    "./kit/search": {
+      "types": "./dist/kit/search.d.ts",
+      "import": "./dist/kit/search.js"
+    },
+    "./kit/brand": {
+      "types": "./dist/kit/brand.d.ts",
+      "import": "./dist/kit/brand.js"
+    },
+    "./kit-tokens.css": "./dist/kit-tokens.css",
+    "./kit.css": "./dist/kit.css",
+    "./kit-bridge.css": "./dist/kit-bridge.css",
+    "./kit/files": {
+      "types": "./dist/kit/files/index.d.ts",
+      "import": "./dist/kit/files/index.js"
+    },
+    "./kit-files.css": "./dist/kit-files.css",
+    "./kit/flow-editor": {
+      "types": "./dist/kit/flow-editor/index.d.ts",
+      "import": "./dist/kit/flow-editor/index.js"
+    },
+    "./kit-flow-editor.css": "./dist/kit-flow-editor.css",
+    "./kit/business": {
+      "types": "./dist/kit/business/index.d.ts",
+      "import": "./dist/kit/business/index.js"
+    },
+    "./kit-business.css": "./dist/kit-business.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "ottili": {
+    "layer": "foundation",
+    "runtime": [
+      "B",
+      "-",
+      "S",
+      "-"
+    ],
+    "runtime_proven_by_d0_consumers": [
+      "S"
+    ],
+    "version_group": "3.0.0-alpha.1",
+    "stage": "E"
+  },
+  "scripts": {
+    "build": "node ../../tooling/workspace/build-package.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ottili/contracts-core": "3.0.0-alpha.1",
+    "@ottili/foundation-auth": "3.0.0-alpha.1",
+    "@ottili/foundation-contracts": "3.0.0-alpha.1",
+    "@ottili/foundation-core": "3.0.0-alpha.1",
+    "@ottili/foundation-design": "3.0.0-alpha.1",
+    "@ottili/foundation-tui": "3.0.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.0.3",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.2",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "5.7.2",
+    "@types/node": "24.13.6"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foundationframework/foundation-ui.git"
+  }
+}

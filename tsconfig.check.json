@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/overlays.ts", "src/behaviour.ts", "src/index.ts", "src/primitives.ts", "src/theme.ts", "src/feedback.ts", "src/navigation.ts"],
+  "compilerOptions": { "noEmit": true }
+}

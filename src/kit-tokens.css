@@ -1,0 +1,348 @@
+/* The Ottili kit — its tokens: the shared look of the Ottili products (Console, AI Platform, HQ, LD3).
+ *
+ * `kit-tokens.css` declares the roles and nothing else; `kit.css` is the components that read
+ * them. A product on the kit imports both; a product on the older Foundation components imports
+ * this file and `kit-bridge.css` (no element resets, no component rules).
+ *
+ * One stylesheet, one namespace (`ok-`), every value a token. The tokens are
+ * declared twice — light and dark — and nowhere else: a component never names
+ * a colour, it names a role. Dark mode follows the person's choice
+ * (`html[data-theme="dark"]`) or, with `data-theme="system"`, the operating
+ * system. The server writes the attribute into the first paint.
+ *
+ * Neutral surfaces, one accent (the Ottili violet), status colours reserved for
+ * status. Motion is short and purposeful, and switched off for anyone who asks
+ * their system for less of it.
+ */
+
+:root {
+  color-scheme: light;
+  --ottili-kit-bg: #ffffff;
+  --ottili-kit-bg-subtle: #fafafb;
+  --ottili-kit-bg-muted: #f4f4f6;
+  --ottili-kit-bg-emphasis: #ebebef;
+  --ottili-kit-bg-inverse: #18181b;
+  --ottili-kit-border: #e7e7ec;
+  --ottili-kit-border-strong: #d5d5dd;
+  --ottili-kit-text: #18181b;
+  --ottili-kit-text-secondary: #4f4f58;
+  /* #6a6a73: 4.5:1 or more on every light surface up to bg-emphasis (was #71717a: 4.39 on bg-muted). */
+  --ottili-kit-text-muted: #6a6a73;
+  --ottili-kit-text-faint: #a1a1aa;
+  --ottili-kit-text-inverse: #fafafa;
+  /* The brand colour is the Foundation's tenant-seedable token, with the Ottili violet as its fallback. */
+  --ottili-kit-accent: var(--ottili-color-accent, #6d28d9);
+  --ottili-kit-accent-hover: #5b21b6;
+  --ottili-kit-accent-soft: #f4f0fe;
+  --ottili-kit-accent-soft-strong: #e9e0fd;
+  --ottili-kit-accent-text: #6227c9;
+  --ottili-kit-on-accent: #ffffff;
+  --ottili-kit-focus: rgba(109, 40, 217, 0.32);
+  --ottili-kit-success: #15803d;
+  --ottili-kit-success-soft: #ecfdf3;
+  --ottili-kit-warning: #b45309;
+  --ottili-kit-warning-soft: #fffaeb;
+  --ottili-kit-danger: #c62828;
+  --ottili-kit-danger-soft: #fef3f2;
+  --ottili-kit-info: #1d5fd1;
+  --ottili-kit-info-soft: #eff5ff;
+  --ottili-kit-series-1: #6d3be0;
+  --ottili-kit-series-2: #1baf7a;
+  --ottili-kit-series-3: #eb6834;
+  --ottili-kit-series-1-soft: rgba(109, 59, 224, 0.14);
+  --ottili-kit-grid: #ededf1;
+  --ottili-kit-overlay: rgba(24, 24, 27, 0.32);
+  --ottili-kit-shadow-sm: 0 1px 2px rgba(16, 16, 24, 0.05);
+  --ottili-kit-shadow-md: 0 4px 12px -2px rgba(16, 16, 24, 0.08), 0 2px 4px -2px rgba(16, 16, 24, 0.05);
+  --ottili-kit-shadow-lg: 0 16px 40px -12px rgba(16, 16, 24, 0.22), 0 4px 12px -4px rgba(16, 16, 24, 0.08);
+  --ottili-kit-code-bg: #f6f6f8;
+  --ottili-kit-skeleton: #eeeef2;
+  --ottili-kit-skeleton-shine: #f8f8fa;
+  --ottili-kit-hero-a: #f6f2ff;
+  --ottili-kit-hero-b: #eef6ff;
+  --ottili-kit-on-solid: #ffffff;
+  --ottili-kit-danger-solid: #c62828;
+  --ottili-kit-success-solid: #15803d;
+  --ottili-kit-warning-solid: #b45309;
+  --ottili-kit-info-solid: #1d5fd1;
+  --ottili-kit-shadow-accent: 0 1px 2px rgba(91, 33, 182, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --ottili-kit-shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ottili-kit-code-keyword: #7c3aed;
+  --ottili-kit-code-string: #0f7b4f;
+  --ottili-kit-code-number: #b45309;
+  --ottili-kit-code-property: #2563eb;
+
+  --ottili-kit-font: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ottili-kit-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --ottili-kit-radius-xs: 4px;
+  --ottili-kit-radius-sm: 6px;
+  --ottili-kit-radius: 8px;
+  --ottili-kit-radius-lg: 12px;
+  --ottili-kit-radius-xl: 16px;
+  --ottili-kit-header-h: 56px;
+  --ottili-kit-sidebar-w: 240px;
+  --ottili-kit-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ottili-kit-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ottili-kit-fast: 120ms;
+  --ottili-kit-normal: 200ms;
+  --ottili-kit-slow: 320ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where([data-theme="system"]),
+  :root:not([data-theme]):not([data-ottili-mode]) {
+    color-scheme: dark;
+    --ottili-kit-bg: #0f0f12;
+    --ottili-kit-bg-subtle: #141418;
+    --ottili-kit-bg-muted: #1b1b21;
+    --ottili-kit-bg-emphasis: #25252d;
+    --ottili-kit-bg-inverse: #f4f4f5;
+    --ottili-kit-border: #26262e;
+    --ottili-kit-border-strong: #363640;
+    --ottili-kit-text: #ededf1;
+    --ottili-kit-text-secondary: #b9b9c3;
+    --ottili-kit-text-muted: #8c8c98;
+    --ottili-kit-text-faint: #5f5f6b;
+    --ottili-kit-text-inverse: #111114;
+    --ottili-kit-accent: var(--ottili-color-accent, #7c3aed);
+    --ottili-kit-accent-hover: #8b5cf6;
+    --ottili-kit-accent-soft: rgba(139, 92, 246, 0.13);
+    --ottili-kit-accent-soft-strong: rgba(139, 92, 246, 0.24);
+    --ottili-kit-accent-text: #b8a1fb;
+    --ottili-kit-on-accent: #ffffff;
+    --ottili-kit-focus: rgba(160, 124, 248, 0.45);
+    --ottili-kit-success: #4ade80;
+    --ottili-kit-success-soft: rgba(74, 222, 128, 0.1);
+    --ottili-kit-warning: #fbbf24;
+    --ottili-kit-warning-soft: rgba(251, 191, 36, 0.1);
+    --ottili-kit-danger: #f87171;
+    --ottili-kit-danger-soft: rgba(248, 113, 113, 0.1);
+    --ottili-kit-info: #60a5fa;
+    --ottili-kit-info-soft: rgba(96, 165, 250, 0.1);
+    --ottili-kit-series-1: #9a7cf0;
+    --ottili-kit-series-2: #199e70;
+    --ottili-kit-series-3: #d95926;
+    --ottili-kit-series-1-soft: rgba(154, 124, 240, 0.18);
+    --ottili-kit-grid: #23232a;
+    --ottili-kit-overlay: rgba(0, 0, 0, 0.55);
+    --ottili-kit-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --ottili-kit-shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+    --ottili-kit-shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --ottili-kit-code-bg: #16161b;
+    --ottili-kit-skeleton: #1e1e25;
+    --ottili-kit-skeleton-shine: #26262e;
+    --ottili-kit-hero-a: rgba(139, 92, 246, 0.14);
+    --ottili-kit-hero-b: rgba(96, 165, 250, 0.08);
+    --ottili-kit-on-solid: #ffffff;
+    --ottili-kit-danger-solid: #dc2626;
+    --ottili-kit-success-solid: #15803d;
+    --ottili-kit-warning-solid: #b45309;
+    --ottili-kit-info-solid: #2563eb;
+    --ottili-kit-shadow-accent: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --ottili-kit-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.6);
+    --ottili-kit-code-keyword: #c4b5fd;
+    --ottili-kit-code-string: #6ee7b7;
+    --ottili-kit-code-number: #fcd34d;
+    --ottili-kit-code-property: #93c5fd;
+  }
+}
+:root[data-theme="dark"],
+:root[data-ottili-mode="dark"] {
+  color-scheme: dark;
+  --ottili-kit-bg: #0f0f12;
+  --ottili-kit-bg-subtle: #141418;
+  --ottili-kit-bg-muted: #1b1b21;
+  --ottili-kit-bg-emphasis: #25252d;
+  --ottili-kit-bg-inverse: #f4f4f5;
+  --ottili-kit-border: #26262e;
+  --ottili-kit-border-strong: #363640;
+  --ottili-kit-text: #ededf1;
+  --ottili-kit-text-secondary: #b9b9c3;
+  --ottili-kit-text-muted: #8c8c98;
+  --ottili-kit-text-faint: #5f5f6b;
+  --ottili-kit-text-inverse: #111114;
+  --ottili-kit-accent: var(--ottili-color-accent, #7c3aed);
+  --ottili-kit-accent-hover: #8b5cf6;
+  --ottili-kit-accent-soft: rgba(139, 92, 246, 0.13);
+  --ottili-kit-accent-soft-strong: rgba(139, 92, 246, 0.24);
+  --ottili-kit-accent-text: #b8a1fb;
+  --ottili-kit-on-accent: #ffffff;
+  --ottili-kit-focus: rgba(160, 124, 248, 0.45);
+  --ottili-kit-success: #4ade80;
+  --ottili-kit-success-soft: rgba(74, 222, 128, 0.1);
+  --ottili-kit-warning: #fbbf24;
+  --ottili-kit-warning-soft: rgba(251, 191, 36, 0.1);
+  --ottili-kit-danger: #f87171;
+  --ottili-kit-danger-soft: rgba(248, 113, 113, 0.1);
+  --ottili-kit-info: #60a5fa;
+  --ottili-kit-info-soft: rgba(96, 165, 250, 0.1);
+  --ottili-kit-series-1: #9a7cf0;
+  --ottili-kit-series-2: #199e70;
+  --ottili-kit-series-3: #d95926;
+  --ottili-kit-series-1-soft: rgba(154, 124, 240, 0.18);
+  --ottili-kit-grid: #23232a;
+  --ottili-kit-overlay: rgba(0, 0, 0, 0.55);
+  --ottili-kit-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ottili-kit-shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+  --ottili-kit-shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --ottili-kit-code-bg: #16161b;
+  --ottili-kit-skeleton: #1e1e25;
+  --ottili-kit-skeleton-shine: #26262e;
+  --ottili-kit-hero-a: rgba(139, 92, 246, 0.14);
+  --ottili-kit-hero-b: rgba(96, 165, 250, 0.08);
+  --ottili-kit-on-solid: #ffffff;
+  --ottili-kit-danger-solid: #dc2626;
+  --ottili-kit-success-solid: #15803d;
+  --ottili-kit-warning-solid: #b45309;
+  --ottili-kit-info-solid: #2563eb;
+  --ottili-kit-shadow-accent: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ottili-kit-shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.6);
+  --ottili-kit-code-keyword: #c4b5fd;
+  --ottili-kit-code-string: #6ee7b7;
+  --ottili-kit-code-number: #fcd34d;
+  --ottili-kit-code-property: #93c5fd;
+}
+
+/* ------------------------------------------------------------------ scales
+ * The scales every product composes with: spacing, type, control sizes. A product's own stylesheet
+ * names these and never a pixel; the foundation-guard counts a literal spacing as a finding.
+ */
+:root {
+  --ottili-kit-space-0: 0;
+  --ottili-kit-space-1: 2px;
+  --ottili-kit-space-2: 4px;
+  --ottili-kit-space-3: 6px;
+  --ottili-kit-space-4: 8px;
+  --ottili-kit-space-5: 12px;
+  --ottili-kit-space-6: 16px;
+  --ottili-kit-space-7: 20px;
+  --ottili-kit-space-8: 24px;
+  --ottili-kit-space-9: 32px;
+  --ottili-kit-space-10: 40px;
+  --ottili-kit-space-11: 48px;
+  --ottili-kit-space-12: 64px;
+
+  --ottili-kit-text-2xs: 11px;
+  --ottili-kit-text-xs: 12px;
+  --ottili-kit-text-sm: 13px;
+  --ottili-kit-text-md: 14px;
+  --ottili-kit-text-lg: 16px;
+  --ottili-kit-text-xl: 20px;
+  --ottili-kit-text-2xl: 24px;
+  --ottili-kit-text-3xl: 30px;
+  --ottili-kit-leading-tight: 1.25;
+  --ottili-kit-leading: 1.5;
+  --ottili-kit-leading-loose: 1.65;
+  --ottili-kit-weight-regular: 400;
+  --ottili-kit-weight-medium: 550;
+  --ottili-kit-weight-strong: 650;
+  --ottili-kit-tracking-tight: -0.02em;
+  --ottili-kit-tracking-caps: 0.06em;
+
+  /* Control sizes — the density switch changes these and nothing else. */
+  --ottili-kit-control-h: 34px;
+  --ottili-kit-control-h-sm: 28px;
+  --ottili-kit-control-h-lg: 40px;
+  --ottili-kit-row-h: 48px;
+  --ottili-kit-row-pad-y: 8px;
+  --ottili-kit-nav-h: 34px;
+  --ottili-kit-card-pad: 20px;
+  --ottili-kit-page-pad-y: 28px;
+  --ottili-kit-page-pad-x: 32px;
+
+  /* The colours of a theme's miniature (a theme picker shows light and dark side by side, whatever
+   * the page's own mode is), and the ring of a colour swatch: fixed by design, the same in both modes. */
+  --ottili-kit-preview-light-bg: #f4f4f6;
+  --ottili-kit-preview-light-surface: #ffffff;
+  --ottili-kit-preview-light-line: #e7e7ec;
+  --ottili-kit-preview-dark-bg: #141418;
+  --ottili-kit-preview-dark-surface: #1f1f26;
+  --ottili-kit-preview-dark-line: #2c2c35;
+  --ottili-kit-swatch-ring: rgba(0, 0, 0, 0.1);
+  --ottili-kit-mark-ring: rgba(255, 255, 255, 0.15);
+
+  --ottili-kit-z-header: 30;
+  --ottili-kit-z-overlay: 60;
+  --ottili-kit-z-toast: 80;
+  --ottili-kit-focus-ring: 0 0 0 3px var(--ottili-kit-focus);
+}
+
+/* Density: `comfortable` is the default; `compact` is for the dense screens of HQ and LD3
+ * (ledgers, desks, queues). Set on <html> (`data-density` or the Foundation's `data-ottili-density`);
+ * one dense table inside a comfortable page uses `DataTable compact`. */
+:root:where([data-density="compact"], [data-ottili-density="compact"]) {
+  --ottili-kit-control-h: 30px;
+  --ottili-kit-control-h-sm: 24px;
+  --ottili-kit-control-h-lg: 36px;
+  --ottili-kit-row-h: 36px;
+  --ottili-kit-row-pad-y: 4px;
+  --ottili-kit-nav-h: 30px;
+  --ottili-kit-card-pad: 14px;
+  --ottili-kit-page-pad-y: 20px;
+  --ottili-kit-page-pad-x: 24px;
+}
+
+/* Touch: a coarse pointer gets finger-sized controls, whatever the density. */
+@media (pointer: coarse) {
+  :root:root {
+    --ottili-kit-control-h: 44px;
+    --ottili-kit-control-h-sm: 40px;
+    --ottili-kit-control-h-lg: 48px;
+    --ottili-kit-nav-h: 44px;
+  }
+}
+
+/* Motion: the system preference, or the person's choice in the product (`data-motion="reduced"`,
+ * the Foundation's `data-ottili-motion="reduced"`). Components read the duration tokens, so zero
+ * durations switch every transition off. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --ottili-kit-fast: 0ms; --ottili-kit-normal: 0ms; --ottili-kit-slow: 0ms; }
+}
+:root:where([data-motion="reduced"], [data-ottili-motion="reduced"]) { --ottili-kit-fast: 0ms; --ottili-kit-normal: 0ms; --ottili-kit-slow: 0ms; }
+
+/* ------------------------------------------------------------------ product accents
+ * One look, one accent per product. A product sets `data-product` on <html>; a company's own
+ * accent (`--ottili-color-accent`, the white-label seed) still wins over the product's.
+ *
+ *   console, ai — the Ottili violet (the default above)
+ *   ld3         — LD3 emerald (LD3 blueprint §2: "UI accent = LD3 emerald, through Foundation tokens")
+ *   hq          — the Ottili violet until HQ decides on its own (HQ blueprint names no colour)
+ *
+ * Every solid accent keeps white text at 4.5:1 or more in both modes (tests/foundation/kit).
+ */
+:root[data-product="ld3"] {
+  --ottili-kit-accent: var(--ottili-color-accent, #047857);
+  --ottili-kit-accent-hover: #065f46;
+  --ottili-kit-accent-soft: #ecfdf5;
+  --ottili-kit-accent-soft-strong: #d1fae5;
+  --ottili-kit-accent-text: #047857;
+  --ottili-kit-focus: rgba(4, 120, 87, 0.32);
+  --ottili-kit-series-1: #059669;
+  --ottili-kit-series-1-soft: rgba(5, 150, 105, 0.14);
+  --ottili-kit-shadow-accent: 0 1px 2px rgba(6, 95, 70, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --ottili-kit-hero-a: #ecfdf5;
+}
+:root[data-product="ld3"]:where([data-theme="dark"], [data-ottili-mode="dark"]) {
+  --ottili-kit-accent: var(--ottili-color-accent, #047857);
+  --ottili-kit-accent-hover: #059669;
+  --ottili-kit-accent-soft: rgba(16, 185, 129, 0.12);
+  --ottili-kit-accent-soft-strong: rgba(16, 185, 129, 0.24);
+  --ottili-kit-accent-text: #6ee7b7;
+  --ottili-kit-focus: rgba(52, 211, 153, 0.45);
+  --ottili-kit-series-1: #34d399;
+  --ottili-kit-series-1-soft: rgba(52, 211, 153, 0.18);
+  --ottili-kit-hero-a: rgba(16, 185, 129, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-product="ld3"]:where([data-theme="system"], :not([data-theme]):not([data-ottili-mode])) {
+    --ottili-kit-accent: var(--ottili-color-accent, #047857);
+    --ottili-kit-accent-hover: #059669;
+    --ottili-kit-accent-soft: rgba(16, 185, 129, 0.12);
+    --ottili-kit-accent-soft-strong: rgba(16, 185, 129, 0.24);
+    --ottili-kit-accent-text: #6ee7b7;
+    --ottili-kit-focus: rgba(52, 211, 153, 0.45);
+    --ottili-kit-series-1: #34d399;
+    --ottili-kit-series-1-soft: rgba(52, 211, 153, 0.18);
+    --ottili-kit-hero-a: rgba(16, 185, 129, 0.12);
+  }
+}
