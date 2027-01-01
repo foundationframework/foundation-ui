@@ -1,6 +1,6 @@
 {
   "name": "@ottili/foundation-ui",
-  "version": "3.0.0-alpha.1",
+  "version": "3.0.0-alpha.2",
   "description": "Ottili Foundation accessible DOM renderer — primitives, enterprise components, overlays, data grid and charts (workstream E)",
   "license": "Apache-2.0",
   "type": "module",
@@ -193,12 +193,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ottili/contracts-core": "3.0.0-alpha.1",
-    "@ottili/foundation-auth": "3.0.0-alpha.1",
-    "@ottili/foundation-contracts": "3.0.0-alpha.1",
-    "@ottili/foundation-core": "3.0.0-alpha.1",
-    "@ottili/foundation-design": "3.0.0-alpha.1",
-    "@ottili/foundation-tui": "3.0.0-alpha.1"
+    "@ottili/contracts-core": "3.0.0-alpha.2",
+    "@ottili/foundation-auth": "3.0.0-alpha.2",
+    "@ottili/foundation-contracts": "3.0.0-alpha.2",
+    "@ottili/foundation-core": "3.0.0-alpha.2",
+    "@ottili/foundation-design": "3.0.0-alpha.2",
+    "@ottili/foundation-tui": "3.0.0-alpha.2"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0",
